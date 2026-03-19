@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
@@ -17,7 +17,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Luminary Studio | Move. Breathe. Transform.",
+  title: "Pro Stretch Studio | Move. Breathe. Transform.",
   description:
     "Boutique wellness studio offering Pilates, Belly Dancing, Stretching, and Massage therapy. Book group classes or private sessions with our expert instructors.",
 };
@@ -37,3 +37,4 @@ export default function RootLayout({
     </html>
   );
 }
+

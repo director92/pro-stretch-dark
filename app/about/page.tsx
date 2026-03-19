@@ -1,46 +1,46 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 
 const values = [
   {
     icon: '✦',
-    title: 'Intentional Practice',
+    title: 'Movement as Medicine',
     description:
-      'We believe that lasting transformation comes from consistency, not intensity. Every class and session is designed to meet you where you are and build from there — sustainably, mindfully, joyfully.',
+      'We believe the body heals when it moves well. Every session — whether a group class or a private kinesiology appointment — is designed to improve how you feel, recover, and perform in your everyday life.',
   },
   {
     icon: '◇',
-    title: 'Expert Guidance',
+    title: 'Expert, Personalized Care',
     description:
-      'Our instructors are more than teachers — they are committed practitioners who bring deep personal experience to everything they share. We hold ourselves to the highest standards of education and care.',
+      'Our team brings real credentials and genuine passion to every session. Diana Cherkashin is a certified kinesiologist. Nadia Cherkashin is a certified massotherapist. Dance Academy N brings years of professional dance training. You are in good hands.',
   },
   {
     icon: '✿',
-    title: 'Inclusive Community',
+    title: 'A Space for Everyone',
     description:
-      'Luminary is a place where every body is welcomed without judgment. We celebrate diversity of age, background, and ability, and we build our programming to reflect that commitment to genuine inclusivity.',
+      'Pro Stretch Studio is for athletes, kids, adults recovering from injury, and anyone who wants to move better. We welcome all ages, backgrounds, and fitness levels — no judgment, no intimidation, just progress.',
   },
 ];
 
 const timeline = [
   {
     year: '2019',
-    title: 'A dream takes shape',
-    body: 'Founder Sarah Chen opens the original Luminary Studio with just two weekly Pilates classes and a vision for a different kind of wellness space — one grounded in expertise, warmth, and accessibility.',
+    title: 'Pro Stretch Studio is born',
+    body: 'Diana Cherkashin, certified kinesiologist, opens Pro Stretch Studio in Montréal with a clear vision: help people move better, recover faster, and feel stronger through expert kinesiology and guided movement.',
   },
   {
-    year: '2020',
-    title: 'Growing through challenge',
-    body: 'Despite navigating the pandemic, the community rallied and the studio adapted, offering virtual classes and building a loyal member base that carried us forward.',
+    year: '2021',
+    title: 'Nadia joins the team',
+    body: 'Certified massotherapist Nadia Cherkashin joins Pro Stretch, adding deep tissue and sports massage to the offering — along with insurance-covered sessions for clients needing therapeutic care.',
   },
   {
     year: '2022',
-    title: 'The team expands',
-    body: 'Lina, Mike, and Aisha join the Luminary family, bringing belly dancing, massage therapy, and restorative stretching to our offerings and tripling the weekly class count.',
+    title: 'Dance Academy N launches',
+    body: 'The studio expands with Dance Academy N — belly dance group classes, children\'s dance programs, and special event performances, bringing a new dimension of movement and joy to the community.',
   },
   {
     year: '2024',
-    title: 'New home, deeper roots',
-    body: "We moved into our current sun-drenched studio in San Francisco's Wellness District — a 2,000 sq ft sanctuary built specifically for the kind of deep, unhurried work we believe in.",
+    title: 'Growing in Montréal',
+    body: 'Now based at 4865 Rue Jean-Talon O, the studio continues to grow with expanded class offerings, new instructors, and a growing community of clients of all ages and fitness levels.',
   },
 ];
 
@@ -67,9 +67,9 @@ export default function AboutPage() {
             A Studio Built on Belief
           </h1>
           <p className="text-warm-gray text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
-            Luminary Studio was born from a simple conviction: that everyone deserves
-            access to expert wellness guidance in a space that feels warm, welcoming,
-            and utterly non-intimidating.
+            Pro Stretch Studio was built on a simple belief: that expert movement guidance
+            should be accessible, personalized, and delivered in a space where everyone
+            feels welcome — from kids to competitive athletes to those recovering from injury.
           </p>
         </div>
       </section>
@@ -86,23 +86,21 @@ export default function AboutPage() {
             </h2>
             <div className="space-y-4 text-warm-gray leading-relaxed">
               <p>
-                When Sarah Chen started teaching Pilates from a rented room in 2019, she
-                wasn't trying to build a business. She was trying to share something that had
-                genuinely changed her life. Pilates had healed her from a chronic back injury,
-                reconnected her to her body, and given her a sense of agency she hadn't felt
-                since childhood.
+                Pro Stretch Studio was founded by Diana Cherkashin, a certified kinesiologist
+                with a passion for helping people move better and live without pain. What
+                started as personalized kinesiology sessions has grown into a full wellness hub
+                in the heart of Montréal.
               </p>
               <p>
-                What she discovered — quickly, and somewhat surprisingly — was that she wasn't
-                alone. Her small classes filled up. Students started bringing their friends.
-                People who had never considered themselves "wellness people" began showing up
-                every week, then every day.
+                Today the studio offers one-on-one kinesiology, massotherapy with insurance
+                receipts, group stretch and Pilates classes, and a full dance program through
+                Dance Academy N — belly dance, children&apos;s classes, workshops, and
+                performances for events.
               </p>
               <p>
-                Luminary Studio is the result of five years of listening to those people:
-                understanding what they needed, what scared them, and what kept them coming
-                back. It's shaped by their feedback, their trust, and the community they've
-                built with each other.
+                Every service is built around the same core belief: that movement is medicine,
+                and that everyone — regardless of age, fitness level, or background —
+                deserves access to expert guidance in a welcoming space.
               </p>
             </div>
           </div>
@@ -238,3 +236,4 @@ export default function AboutPage() {
     </div>
   );
 }
+

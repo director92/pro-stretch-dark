@@ -1,11 +1,10 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 
 const hours = [
-  { days: 'Monday – Friday', time: '6:00 AM – 8:00 PM' },
-  { days: 'Saturday', time: '8:00 AM – 5:00 PM' },
-  { days: 'Sunday', time: '9:00 AM – 4:00 PM' },
+  { days: 'Sunday – Friday', time: '7:00 AM – 9:00 PM' },
+  { days: 'Saturday', time: 'Closed' },
 ];
 
 export default function ContactPage() {
@@ -61,7 +60,7 @@ export default function ContactPage() {
             {submitted ? (
               <div className="bg-white rounded-2xl shadow-sm border border-cream-dark p-10 text-center">
                 <div className="w-16 h-16 rounded-full bg-sage flex items-center justify-center text-white text-2xl mx-auto mb-5 shadow-md">
-                  ✓
+                  âœ“
                 </div>
                 <h2
                   className="text-2xl text-charcoal mb-3"
@@ -177,21 +176,21 @@ export default function ContactPage() {
                 Studio Location
               </h3>
               <div className="space-y-2 text-sm text-warm-gray">
-                <p className="font-medium text-charcoal">Luminary Studio</p>
-                <p>123 Wellness Way, Suite 200</p>
-                <p>San Francisco, CA 94105</p>
+                <p className="font-medium text-charcoal">Pro Stretch Studio</p>
+                <p>4865 Rue Jean-Talon O #224</p>
+                <p>Montréal, QC H4P 1W7</p>
                 <div className="pt-3 border-t border-cream-dark">
                   <a
-                    href="tel:+14155550192"
+                    href="tel:+14388281829"
                     className="block text-sage hover:text-sage-dark transition-colors mb-1"
                   >
-                    (415) 555-0192
+                    (438) 828-1829
                   </a>
                   <a
-                    href="mailto:hello@luminarystudio.com"
+                    href="mailto:hello@prostretch.mtl.com"
                     className="block text-sage hover:text-sage-dark transition-colors"
                   >
-                    hello@luminarystudio.com
+                    hello@prostretch.mtl.com
                   </a>
                 </div>
               </div>
@@ -225,8 +224,8 @@ export default function ContactPage() {
               </h3>
               <div className="flex gap-3">
                 {[
-                  { name: 'Instagram', handle: '@luminarystudio' },
-                  { name: 'Facebook', handle: 'Luminary Studio' },
+                  { name: 'Instagram', handle: '@prostretch.mtl' },
+                  { name: 'Facebook', handle: 'Pro Stretch Studio' },
                 ].map((s) => (
                   <a
                     key={s.name}
@@ -255,7 +254,7 @@ export default function ContactPage() {
                 href="/book"
                 className="inline-flex items-center justify-center w-full bg-white text-sage py-2.5 rounded-xl text-sm font-medium hover:bg-cream transition-colors"
               >
-                Book Online →
+                Book Online â†’
               </a>
             </div>
           </div>
@@ -264,3 +263,7 @@ export default function ContactPage() {
     </div>
   );
 }
+
+
+
+

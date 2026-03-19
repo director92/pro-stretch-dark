@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -24,13 +24,13 @@ export default function Navigation() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
             <div className="w-8 h-8 rounded-full bg-sage flex items-center justify-center text-white text-xs font-bold tracking-wider">
-              L
+              PS
             </div>
             <span
               className="text-xl text-charcoal tracking-wide"
               style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
             >
-              Luminary Studio
+              Pro Stretch Studio
             </span>
           </Link>
 
@@ -119,3 +119,4 @@ export default function Navigation() {
     </header>
   );
 }
+

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { instructors } from '@/data/instructors';
 import { services } from '@/data/services';
 
@@ -96,7 +96,7 @@ export default function InstructorsPage() {
             Passionate about wellness?
           </h2>
           <p className="text-warm-gray mb-8">
-            We're always looking for talented instructors to join the Luminary family.
+            We're always looking for talented instructors to join the Pro Stretch Studio family.
             If you have expertise in movement, mindfulness, or bodywork, we'd love to
             hear from you.
           </p>
@@ -111,3 +111,4 @@ export default function InstructorsPage() {
     </div>
   );
 }
+

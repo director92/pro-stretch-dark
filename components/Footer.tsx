@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 
 const footerLinks = [
   { href: '/schedule', label: 'Schedule' },
@@ -18,13 +18,13 @@ export default function Footer() {
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-4">
               <div className="w-8 h-8 rounded-full bg-sage flex items-center justify-center text-white text-xs font-bold">
-                L
+                P
               </div>
               <span
                 className="text-xl tracking-wide"
                 style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
               >
-                Luminary Studio
+                Pro Stretch Studio
               </span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
@@ -71,30 +71,30 @@ export default function Footer() {
               Contact
             </h4>
             <ul className="space-y-2 text-sm text-gray-400">
-              <li>123 Wellness Way</li>
-              <li>San Francisco, CA 94105</li>
+              <li>4865 Rue Jean-Talon O #224</li>
+              <li>Montréal, QC H4P 1W7</li>
               <li className="pt-1">
                 <a href="tel:+14155550192" className="hover:text-sage-light transition-colors">
-                  (415) 555-0192
+                  (438) 828-1829
                 </a>
               </li>
               <li>
-                <a href="mailto:hello@luminarystudio.com" className="hover:text-sage-light transition-colors">
-                  hello@luminarystudio.com
+                <a href="mailto:hello@prostretchstudio.com" className="hover:text-sage-light transition-colors">
+                  hello@prostretchstudio.com
                 </a>
               </li>
             </ul>
             <div className="mt-4">
               <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Hours</p>
-              <p className="text-sm text-gray-400">Mon–Fri: 6 AM – 8 PM</p>
-              <p className="text-sm text-gray-400">Sat–Sun: 8 AM – 5 PM</p>
+              <p className="text-sm text-gray-400">Sun – Fri: 7:00 AM – 9:00 PM</p>
+              <p className="text-sm text-gray-400">Saturday: Closed</p>
             </div>
           </div>
         </div>
 
         <div className="border-t border-gray-700 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-2">
           <p className="text-xs text-gray-500">
-            © {new Date().getFullYear()} Luminary Studio. All rights reserved.
+            Â© {new Date().getFullYear()} Pro Stretch Studio. All rights reserved.
           </p>
           <p className="text-xs text-gray-500 italic">Move. Breathe. Transform.</p>
         </div>
@@ -102,3 +102,8 @@ export default function Footer() {
     </footer>
   );
 }
+
+
+
+
+

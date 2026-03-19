@@ -23,6 +23,7 @@ interface BookingState {
   time: string;
   name: string;
   email: string;
+  phone: string;
 }
 
 function ProgressBar({ step }: { step: number }) {
@@ -42,7 +43,7 @@ function ProgressBar({ step }: { step: number }) {
                   : 'bg-cream-dark text-warm-gray'
               }`}
             >
-              {i + 1 < step ? '✓' : i + 1}
+              {i + 1 < step ? 'âœ“' : i + 1}
             </div>
             <span className={`text-xs hidden sm:block ${i + 1 === step ? 'text-charcoal font-medium' : 'text-warm-gray'}`}>
               {label}
@@ -222,7 +223,7 @@ function Step3({ booking, onChange }: { booking: BookingState; onChange: (date: 
         />
         {booking.date && (
           <p className="mt-3 text-sm text-sage">
-            ✓ Selected:{' '}
+            âœ“ Selected:{' '}
             {new Date(booking.date + 'T12:00:00').toLocaleDateString('en-US', {
               weekday: 'long',
               year: 'numeric',
@@ -235,7 +236,7 @@ function Step3({ booking, onChange }: { booking: BookingState; onChange: (date: 
       <div className="mt-8 p-5 rounded-xl bg-cream-dark">
         <h3 className="text-sm font-semibold text-charcoal mb-2">Good to know</h3>
         <ul className="text-sm text-warm-gray space-y-1 list-disc list-inside">
-          <li>Sessions are available Mon–Fri 7 AM–8 PM, Sat–Sun 8 AM–5 PM</li>
+          <li>Sessions are available Monâ€“Fri 7 AMâ€“8 PM, Satâ€“Sun 8 AMâ€“5 PM</li>
           <li>You'll receive a confirmation email within 24 hours</li>
           <li>Free cancellation up to 12 hours before your session</li>
         </ul>
@@ -299,10 +300,12 @@ function Step5({
   booking,
   onNameChange,
   onEmailChange,
+  onPhoneChange,
 }: {
   booking: BookingState;
   onNameChange: (v: string) => void;
   onEmailChange: (v: string) => void;
+  onPhoneChange: (v: string) => void;
 }) {
   const dateStr = booking.date
     ? new Date(booking.date + 'T12:00:00').toLocaleDateString('en-US', {
@@ -369,6 +372,18 @@ function Step5({
             className="w-full px-4 py-3 rounded-xl border-2 border-cream-dark bg-white text-charcoal placeholder-gray-300 focus:outline-none focus:border-sage transition-colors text-sm"
           />
         </div>
+        <div>
+          <label className="block text-sm font-medium text-charcoal mb-1.5">
+            Phone Number <span className="text-warm-gray text-xs font-normal">(optional)</span>
+          </label>
+          <input
+            type="tel"
+            value={booking.phone}
+            onChange={(e) => onPhoneChange(e.target.value)}
+            placeholder="(438) 828-1829"
+            className="w-full px-4 py-3 rounded-xl border-2 border-cream-dark bg-white text-charcoal placeholder-gray-300 focus:outline-none focus:border-sage transition-colors text-sm"
+          />
+        </div>
       </div>
     </div>
   );
@@ -387,7 +402,7 @@ function Step6({ booking }: { booking: BookingState }) {
   return (
     <div className="text-center py-8">
       <div className="w-20 h-20 rounded-full bg-sage flex items-center justify-center text-white text-3xl mx-auto mb-6 shadow-lg">
-        ✓
+        âœ“
       </div>
       <h2
         className="text-3xl md:text-4xl text-charcoal mb-3"
@@ -418,7 +433,7 @@ function Step6({ booking }: { booking: BookingState }) {
       </div>
 
       <p className="text-sm text-warm-gray mb-6">
-        Please arrive 5–10 minutes early. Wear comfortable clothing.
+        Please arrive 5â€“10 minutes early. Wear comfortable clothing.
       </p>
 
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -453,7 +468,10 @@ function BookForm() {
     time: '',
     name: '',
     email: '',
+    phone: '',
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const canAdvance = () => {
     if (step === 1) return booking.service !== null;
@@ -464,8 +482,55 @@ function BookForm() {
     return false;
   };
 
+  const handleConfirmBooking = async () => {
+    if (!canAdvance()) return;
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const dateStr = booking.date
+        ? new Date(booking.date + 'T12:00:00').toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          })
+        : booking.date;
+
+      const res = await fetch('/api/booking', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: booking.name,
+          email: booking.email,
+          phone: booking.phone || undefined,
+          service: booking.service?.name ?? '',
+          instructor: booking.instructor?.name ?? '',
+          date: dateStr,
+          time: booking.time,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.error ?? 'Something went wrong. Please try again.');
+      }
+
+      setStep((s) => s + 1);
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   const handleNext = () => {
-    if (canAdvance()) setStep((s) => s + 1);
+    if (step === TOTAL_STEPS) {
+      handleConfirmBooking();
+    } else if (canAdvance()) {
+      setStep((s) => s + 1);
+    }
   };
 
   const handleBack = () => {
@@ -502,26 +567,38 @@ function BookForm() {
             booking={booking}
             onNameChange={(name) => setBooking({ ...booking, name })}
             onEmailChange={(email) => setBooking({ ...booking, email })}
+            onPhoneChange={(phone) => setBooking({ ...booking, phone })}
           />
         )}
         {step === 6 && <Step6 booking={booking} />}
 
         {step <= TOTAL_STEPS && (
-          <div className="flex items-center justify-between mt-10 pt-6 border-t border-cream-dark">
-            <button
-              onClick={handleBack}
-              disabled={step === 1}
-              className="px-6 py-2.5 rounded-full text-sm font-medium text-warm-gray border-2 border-cream-dark hover:border-charcoal hover:text-charcoal transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              ← Back
-            </button>
-            <button
-              onClick={handleNext}
-              disabled={!canAdvance()}
-              className="px-8 py-2.5 rounded-full text-sm font-medium bg-sage text-white hover:bg-sage-dark transition-colors disabled:opacity-40 disabled:cursor-not-allowed shadow-sm"
-            >
-              {step === TOTAL_STEPS ? 'Confirm Booking' : 'Next →'}
-            </button>
+          <div className="mt-10 pt-6 border-t border-cream-dark">
+            {submitError && (
+              <div className="mb-4 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
+                {submitError}
+              </div>
+            )}
+            <div className="flex items-center justify-between">
+              <button
+                onClick={handleBack}
+                disabled={step === 1 || isSubmitting}
+                className="px-6 py-2.5 rounded-full text-sm font-medium text-warm-gray border-2 border-cream-dark hover:border-charcoal hover:text-charcoal transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                ← Back
+              </button>
+              <button
+                onClick={handleNext}
+                disabled={!canAdvance() || isSubmitting}
+                className="px-8 py-2.5 rounded-full text-sm font-medium bg-sage text-white hover:bg-sage-dark transition-colors disabled:opacity-40 disabled:cursor-not-allowed shadow-sm"
+              >
+                {step === TOTAL_STEPS
+                  ? isSubmitting
+                    ? 'Sending confirmation...'
+                    : 'Confirm Booking'
+                  : 'Next →'}
+              </button>
+            </div>
           </div>
         )}
       </div>
@@ -556,3 +633,4 @@ export default function BookPage() {
     </div>
   );
 }
+

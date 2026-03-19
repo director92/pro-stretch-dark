@@ -1,0 +1,55 @@
+[
+  {
+    "id": "diana-cherkashin",
+    "name": "Diana Cherkashin",
+    "specialty": "Kinesiology & Movement",
+    "bio": "Certified kinesiologist offering personalized one-on-one sessions and group classes focused on performance, rehabilitation, and functional movement.",
+    "services": [
+      "Assisted Stretching",
+      "Rehabilitation",
+      "Flexibility & Mobility Training",
+      "Bodyweight Workouts",
+      "Stretching, Mobility & Flexibility",
+      "Mat Pilates (Tuesdays)",
+      "Workshops",
+      "Gymnastics for Kids"
+    ],
+    "initials": "DC",
+    "color": "bg-sage"
+  },
+  {
+    "id": "jess-moryoussef",
+    "name": "Jess Moryoussef",
+    "specialty": "Mat Pilates",
+    "bio": "Certified Pilates instructor bringing energy and precision to every class. Leads Monday Mat Pilates sessions at Pro Stretch Studio.",
+    "services": [
+      "Mat Pilates (Mondays)"
+    ],
+    "initials": "JM",
+    "color": "bg-rose"
+  },
+  {
+    "id": "nadia-cherkashin",
+    "name": "Nadia Cherkashin",
+    "specialty": "Massotherapy",
+    "bio": "Certified massotherapist specializing in deep tissue, sports-specific, and tool-assisted massage. Insurance receipts available for massage therapy sessions.",
+    "services": [
+      "Massotherapy"
+    ],
+    "initials": "NC",
+    "color": "bg-amber-600"
+  },
+  {
+    "name": "Nadia Cherkashin",
+    "specialty": "Belly Dance & Children's Dance",
+    "bio": "Professional dance instructor offering belly dance group classes, workshops, performances for events, and children's dance programs including contemporary, ballet, jazz, and acrogym.",
+    "initials": "DN",
+    "services": [
+      "Belly Dance Classes",
+      "Dance Workshops",
+      "Performances (Parties/Weddings/Birthdays)",
+      "Children's Dance (Contemporary/Ballet/Jazz/Acrogym)"
+    ],
+    "id": "dance-academy-n"
+  }
+]

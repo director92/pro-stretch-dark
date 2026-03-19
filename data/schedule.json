@@ -1,0 +1,50 @@
+[
+  {
+    "id": "mon-pilates",
+    "day": "Monday",
+    "time": "6:00 PM",
+    "className": "Mat Pilates",
+    "instructor": "Jess Moryoussef",
+    "instructorId": "jess-moryoussef",
+    "category": "pilates",
+    "duration": 55,
+    "spotsLeft": 12,
+    "serviceId": "mat-pilates"
+  },
+  {
+    "id": "tue-pilates",
+    "day": "Tuesday",
+    "time": "6:00 PM",
+    "className": "Mat Pilates",
+    "instructor": "Diana Cherkashin",
+    "instructorId": "diana-cherkashin",
+    "category": "pilates",
+    "duration": 55,
+    "spotsLeft": 12,
+    "serviceId": "mat-pilates"
+  },
+  {
+    "id": "tue-stretching",
+    "day": "Tuesday",
+    "time": "7:00 PM",
+    "className": "Stretching, Mobility & Flexibility",
+    "instructor": "Diana Cherkashin",
+    "instructorId": "diana-cherkashin",
+    "category": "stretching",
+    "duration": 55,
+    "spotsLeft": 12,
+    "serviceId": "stretching-mobility-class"
+  },
+  {
+    "id": "sun-stretching",
+    "day": "Sunday",
+    "time": "1:30 PM",
+    "className": "Stretching, Mobility & Flexibility",
+    "instructor": "Diana Cherkashin",
+    "instructorId": "diana-cherkashin",
+    "category": "stretching",
+    "duration": 55,
+    "spotsLeft": 12,
+    "serviceId": "stretching-mobility-class"
+  }
+]
