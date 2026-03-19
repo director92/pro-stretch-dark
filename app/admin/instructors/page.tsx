@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 
@@ -15,10 +15,10 @@ interface Instructor {
 const COLOR_OPTIONS = [
   { value: 'bg-sage text-white', label: 'Sage Green' },
   { value: 'bg-rose text-white', label: 'Rose' },
-  { value: 'bg-amber-600 text-white', label: 'Amber' },
-  { value: 'bg-purple-600 text-white', label: 'Purple' },
+  { value: 'bg-sage text-white', label: 'Amber' },
+  { value: 'bg-rose-dark text-white', label: 'Purple' },
   { value: 'bg-blue-600 text-white', label: 'Blue' },
-  { value: 'bg-teal-600 text-white', label: 'Teal' },
+  { value: 'bg-sage text-white', label: 'Teal' },
 ];
 
 const SERVICE_OPTIONS = [
@@ -157,13 +157,13 @@ export default function AdminInstructorsPage() {
       </div>
 
       {statusMsg && (
-        <div className="mb-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 text-sm rounded-lg">
+        <div className="mb-4 px-4 py-3 bg-cream-dark border border-sage/30 text-sage text-sm rounded-lg">
           {statusMsg}
         </div>
       )}
 
       {loading ? (
-        <div className="text-center py-16 text-warm-gray text-sm">Loading…</div>
+        <div className="text-center py-16 text-warm-gray text-sm">Loadingâ€¦</div>
       ) : (
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           <table className="w-full text-sm">
@@ -258,7 +258,7 @@ export default function AdminInstructorsPage() {
                 onClick={closeModal}
                 className="text-warm-gray hover:text-charcoal text-xl leading-none"
               >
-                ×
+                Ã—
               </button>
             </div>
 
@@ -291,7 +291,7 @@ export default function AdminInstructorsPage() {
                   value={form.bio}
                   onChange={(e) => handleFormChange('bio', e.target.value)}
                   rows={4}
-                  placeholder="Instructor biography…"
+                  placeholder="Instructor biographyâ€¦"
                   className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm text-charcoal focus:outline-none focus:border-sage placeholder-gray-300 resize-none"
                 />
               </div>
@@ -362,7 +362,7 @@ export default function AdminInstructorsPage() {
                 disabled={saving || !form.name || !form.specialty || !form.initials}
                 className="px-4 py-2 text-sm font-medium bg-sage text-white rounded-lg hover:bg-sage-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {saving ? 'Saving…' : editingId ? 'Save Changes' : 'Add Instructor'}
+                {saving ? 'Savingâ€¦' : editingId ? 'Save Changes' : 'Add Instructor'}
               </button>
             </div>
           </div>
@@ -371,3 +371,4 @@ export default function AdminInstructorsPage() {
     </div>
   );
 }
+

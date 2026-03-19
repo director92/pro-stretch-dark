@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 
@@ -29,7 +29,7 @@ const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
 function StatusBadge({ status }: { status: string }) {
   if (status === 'confirmed') {
     return (
-      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700">
+      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-cream-dark text-sage">
         Confirmed
       </span>
     );
@@ -91,7 +91,7 @@ export default function AdminBookingsPage() {
       </div>
 
       {flash && (
-        <div className="mb-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 text-sm rounded-lg">
+        <div className="mb-4 px-4 py-3 bg-cream-dark border border-sage/30 text-sage text-sm rounded-lg">
           {flash}
         </div>
       )}
@@ -114,7 +114,7 @@ export default function AdminBookingsPage() {
       </div>
 
       {loading ? (
-        <div className="text-sm text-warm-gray">Loading…</div>
+        <div className="text-sm text-warm-gray">Loadingâ€¦</div>
       ) : tab === 'week' ? (
         <WeekView
           schedule={schedule}
@@ -166,7 +166,7 @@ function WeekView({
                       <div>
                         <p className="font-medium text-charcoal text-sm">{cls.className}</p>
                         <p className="text-xs text-warm-gray mt-0.5">
-                          {cls.time} · {cls.instructor}
+                          {cls.time} Â· {cls.instructor}
                         </p>
                       </div>
                       <span className="text-xs text-warm-gray">
@@ -285,7 +285,7 @@ function AllBookingsView({
                     </td>
                     <td className="px-4 py-3 font-medium text-charcoal whitespace-nowrap">{b.name}</td>
                     <td className="px-4 py-3 text-warm-gray">{b.email}</td>
-                    <td className="px-4 py-3 text-warm-gray whitespace-nowrap">{b.phone || '—'}</td>
+                    <td className="px-4 py-3 text-warm-gray whitespace-nowrap">{b.phone || 'â€”'}</td>
                     <td className="px-4 py-3 text-charcoal whitespace-nowrap">{b.service}</td>
                     <td className="px-4 py-3 text-warm-gray whitespace-nowrap">{b.date}</td>
                     <td className="px-4 py-3 text-warm-gray whitespace-nowrap">{b.time}</td>
@@ -312,3 +312,4 @@ function AllBookingsView({
     </div>
   );
 }
+

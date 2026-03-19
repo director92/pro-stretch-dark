@@ -18,10 +18,10 @@ const categoryLabels: Record<string, string> = {
 };
 
 const categoryColors: Record<string, string> = {
-  pilates: '#7c9a7e',
-  'belly-dancing': '#c9847a',
-  stretching: '#f59e0b',
-  massage: '#8b5cf6',
+  pilates: '#C17B5C',
+  'belly-dancing': '#2B0010',
+  stretching: '#9E6B7A',
+  massage: '#B8945A',
 };
 
 export default function Home() {

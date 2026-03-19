@@ -74,7 +74,7 @@ export default function AdminDashboardPage() {
           { label: 'Classes This Week', value: loading ? '–' : classesThisWeek, color: 'bg-sage' },
           { label: 'Bookings This Week', value: loading ? '–' : bookingsThisWeek, color: 'bg-blue-500' },
           { label: 'Instructors', value: loading ? '–' : instructorCount, color: 'bg-rose' },
-          { label: 'Pilates Classes', value: loading ? '–' : (categoryCount['pilates'] || 0), color: 'bg-green-500' },
+          { label: 'Pilates Classes', value: loading ? '–' : (categoryCount['pilates'] || 0), color: 'bg-sage' },
         ].map((stat) => (
           <div key={stat.label} className="bg-white rounded-xl p-5 border border-gray-200">
             <div className={`w-8 h-8 rounded-lg ${stat.color} mb-3`} />
@@ -147,4 +147,5 @@ export default function AdminDashboardPage() {
     </div>
   );
 }
+
 

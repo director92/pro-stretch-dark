@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -43,7 +43,7 @@ function ProgressBar({ step }: { step: number }) {
                   : 'bg-cream-dark text-warm-gray'
               }`}
             >
-              {i + 1 < step ? 'âœ“' : i + 1}
+              {i + 1 < step ? 'Ã¢Å“â€œ' : i + 1}
             </div>
             <span className={`text-xs hidden sm:block ${i + 1 === step ? 'text-charcoal font-medium' : 'text-warm-gray'}`}>
               {label}
@@ -84,7 +84,7 @@ function Step1({ booking, onSelect }: { booking: BookingState; onSelect: (s: Ser
               onClick={() => onSelect(s)}
               className={`text-left p-5 rounded-xl border-2 transition-all duration-200 hover:shadow-md ${
                 booking.service?.id === s.id
-                  ? 'border-sage bg-green-50'
+                  ? 'border-sage bg-cream-dark'
                   : 'border-cream-dark bg-white hover:border-sage/50'
               }`}
             >
@@ -164,7 +164,7 @@ function Step2({ booking, onSelect }: { booking: BookingState; onSelect: (i: Ins
             onClick={() => onSelect(instructor)}
             className={`text-left p-5 rounded-xl border-2 transition-all duration-200 hover:shadow-md ${
               booking.instructor?.id === instructor.id
-                ? 'border-sage bg-green-50'
+                ? 'border-sage bg-cream-dark'
                 : 'border-cream-dark bg-white hover:border-sage/50'
             }`}
           >
@@ -223,7 +223,7 @@ function Step3({ booking, onChange }: { booking: BookingState; onChange: (date: 
         />
         {booking.date && (
           <p className="mt-3 text-sm text-sage">
-            âœ“ Selected:{' '}
+            Ã¢Å“â€œ Selected:{' '}
             {new Date(booking.date + 'T12:00:00').toLocaleDateString('en-US', {
               weekday: 'long',
               year: 'numeric',
@@ -236,7 +236,7 @@ function Step3({ booking, onChange }: { booking: BookingState; onChange: (date: 
       <div className="mt-8 p-5 rounded-xl bg-cream-dark">
         <h3 className="text-sm font-semibold text-charcoal mb-2">Good to know</h3>
         <ul className="text-sm text-warm-gray space-y-1 list-disc list-inside">
-          <li>Sessions are available Monâ€“Fri 7 AMâ€“8 PM, Satâ€“Sun 8 AMâ€“5 PM</li>
+          <li>Sessions are available MonÃ¢â‚¬â€œFri 7 AMÃ¢â‚¬â€œ8 PM, SatÃ¢â‚¬â€œSun 8 AMÃ¢â‚¬â€œ5 PM</li>
           <li>You'll receive a confirmation email within 24 hours</li>
           <li>Free cancellation up to 12 hours before your session</li>
         </ul>
@@ -402,7 +402,7 @@ function Step6({ booking }: { booking: BookingState }) {
   return (
     <div className="text-center py-8">
       <div className="w-20 h-20 rounded-full bg-sage flex items-center justify-center text-white text-3xl mx-auto mb-6 shadow-lg">
-        âœ“
+        Ã¢Å“â€œ
       </div>
       <h2
         className="text-3xl md:text-4xl text-charcoal mb-3"
@@ -433,7 +433,7 @@ function Step6({ booking }: { booking: BookingState }) {
       </div>
 
       <p className="text-sm text-warm-gray mb-6">
-        Please arrive 5â€“10 minutes early. Wear comfortable clothing.
+        Please arrive 5Ã¢â‚¬â€œ10 minutes early. Wear comfortable clothing.
       </p>
 
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -585,7 +585,7 @@ function BookForm() {
                 disabled={step === 1 || isSubmitting}
                 className="px-6 py-2.5 rounded-full text-sm font-medium text-warm-gray border-2 border-cream-dark hover:border-charcoal hover:text-charcoal transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                ← Back
+                â† Back
               </button>
               <button
                 onClick={handleNext}
@@ -633,4 +633,5 @@ export default function BookPage() {
     </div>
   );
 }
+
 

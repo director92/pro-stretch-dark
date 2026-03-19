@@ -3,12 +3,12 @@
 @theme {
   --color-cream: #faf8f5;
   --color-cream-dark: #f0ece4;
-  --color-sage: #7c9a7e;
-  --color-sage-dark: #5c7a5e;
-  --color-sage-light: #a8c4aa;
-  --color-rose: #c9847a;
-  --color-rose-dark: #a8635a;
-  --color-rose-light: #e8b0a8;
+  --color-sage: #5A3724;
+  --color-sage-dark: #3d2518;
+  --color-sage-light: #8a6050;
+  --color-rose: #2B0010;
+  --color-rose-dark: #1a000a;
+  --color-rose-light: #6b2040;
   --color-charcoal: #2c2c2c;
   --color-warm-gray: #6b6560;
 
@@ -28,20 +28,20 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Category card styles used in schedule */
 .category-pilates {
-  background-color: #f0f7f0;
-  border-left: 4px solid #7c9a7e;
+  background-color: #f7ede6;
+  border-left: 4px solid #C17B5C;
 }
 .category-belly-dancing {
-  background-color: #fdf3f2;
-  border-left: 4px solid #c9847a;
+  background-color: #f5e8ee;
+  border-left: 4px solid #2B0010;
 }
 .category-stretching {
-  background-color: #fefce8;
-  border-left: 4px solid #f59e0b;
+  background-color: #f2eaf0;
+  border-left: 4px solid #9E6B7A;
 }
 .category-massage {
-  background-color: #f5f3ff;
-  border-left: 4px solid #8b5cf6;
+  background-color: #f7f0e6;
+  border-left: 4px solid #B8945A;
 }
 
 /* Smooth scrolling */
@@ -51,6 +51,6 @@ html {
 
 /* Custom focus styles */
 *:focus-visible {
-  outline: 2px solid #7c9a7e;
+  outline: 2px solid #5A3724;
   outline-offset: 2px;
 }

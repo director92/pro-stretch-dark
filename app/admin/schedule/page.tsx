@@ -37,10 +37,10 @@ const DEFAULT_SERVICE_IDS: Record<string, string> = {
 };
 
 const CATEGORY_BADGE: Record<string, string> = {
-  pilates: 'bg-green-100 text-green-700',
-  'belly-dancing': 'bg-red-100 text-red-700',
-  stretching: 'bg-amber-100 text-amber-700',
-  massage: 'bg-purple-100 text-purple-700',
+  pilates: 'bg-cream-dark text-sage',
+  'belly-dancing': 'bg-rose/10 text-rose',
+  stretching: 'bg-cream-dark text-sage-dark',
+  massage: 'bg-rose/10 text-purple-700',
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -187,7 +187,7 @@ export default function AdminSchedulePage() {
       </div>
 
       {statusMsg && (
-        <div className="mb-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 text-sm rounded-lg">
+        <div className="mb-4 px-4 py-3 bg-cream-dark border border-sage/30 text-sage text-sm rounded-lg">
           {statusMsg}
         </div>
       )}
@@ -393,4 +393,6 @@ export default function AdminSchedulePage() {
     </div>
   );
 }
+
+
 

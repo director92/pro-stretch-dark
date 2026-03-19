@@ -14,17 +14,17 @@ const categoryLabels: Record<string, string> = {
 };
 
 const categoryColors: Record<string, { bg: string; text: string; border: string }> = {
-  pilates: { bg: '#7c9a7e', text: 'white', border: '#7c9a7e' },
-  'belly-dancing': { bg: '#c9847a', text: 'white', border: '#c9847a' },
-  stretching: { bg: '#f59e0b', text: 'white', border: '#f59e0b' },
-  massage: { bg: '#8b5cf6', text: 'white', border: '#8b5cf6' },
+  pilates: { bg: '#C17B5C', text: 'white', border: '#C17B5C' },
+  'belly-dancing': { bg: '#2B0010', text: 'white', border: '#2B0010' },
+  stretching: { bg: '#9E6B7A', text: 'white', border: '#9E6B7A' },
+  massage: { bg: '#B8945A', text: 'white', border: '#B8945A' },
 };
 
 const categoryBg: Record<string, string> = {
-  pilates: '#f0f7f0',
-  'belly-dancing': '#fdf3f2',
-  stretching: '#fefce8',
-  massage: '#f5f3ff',
+  pilates: '#f7ede6',
+  'belly-dancing': '#f5e8ee',
+  stretching: '#f2eaf0',
+  massage: '#f7f0e6',
 };
 
 function ClassCard({ cls }: { cls: ScheduleClass }) {
@@ -67,7 +67,7 @@ function ClassCard({ cls }: { cls: ScheduleClass }) {
           href={`/book?service=${cls.serviceId}`}
           className="text-xs font-medium text-sage hover:text-sage-dark transition-colors"
         >
-          Book →
+          Book â†’
         </Link>
       </div>
     </div>
@@ -99,7 +99,7 @@ export default function SchedulePage() {
             Class Schedule
           </h1>
           <p className="text-warm-gray text-lg max-w-xl mx-auto">
-            All classes are weekly recurring. Reserve your spot in advance — popular
+            All classes are weekly recurring. Reserve your spot in advance â€” popular
             sessions fill up fast.
           </p>
         </div>
@@ -140,7 +140,7 @@ export default function SchedulePage() {
                 </div>
                 <div className="space-y-3">
                   {byDay(day).length === 0 ? (
-                    <p className="text-xs text-center text-gray-300 py-4">—</p>
+                    <p className="text-xs text-center text-gray-300 py-4">â€”</p>
                   ) : (
                     byDay(day).map((cls) => <ClassCard key={cls.id} cls={cls} />)
                   )}
@@ -170,7 +170,7 @@ export default function SchedulePage() {
           <div className="space-y-3">
             {byDay(activeDay).length === 0 ? (
               <div className="text-center py-16 text-warm-gray">
-                <p className="text-4xl mb-3">◇</p>
+                <p className="text-4xl mb-3">â—‡</p>
                 <p>No classes scheduled for {activeDay}</p>
               </div>
             ) : (
@@ -201,3 +201,4 @@ export default function SchedulePage() {
     </div>
   );
 }
+

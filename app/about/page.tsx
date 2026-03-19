@@ -110,8 +110,8 @@ export default function AboutPage() {
             {[
               { value: '5+', label: 'Years of community', color: 'bg-sage' },
               { value: '4', label: 'Expert instructors', color: 'bg-rose' },
-              { value: '18+', label: 'Classes each week', color: 'bg-amber-500' },
-              { value: '200+', label: 'Active members', color: 'bg-purple-500' },
+              { value: '18+', label: 'Classes each week', color: 'bg-sage' },
+              { value: '200+', label: 'Active members', color: 'bg-rose' },
             ].map((stat) => (
               <div
                 key={stat.label}
@@ -236,4 +236,5 @@ export default function AboutPage() {
     </div>
   );
 }
+
 
