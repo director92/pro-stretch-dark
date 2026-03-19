@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf8f5;
+  --color-cream-dark: #f0ece4;
+  --color-sage: #7c9a7e;
+  --color-sage-dark: #5c7a5e;
+  --color-sage-light: #a8c4aa;
+  --color-rose: #c9847a;
+  --color-rose-dark: #a8635a;
+  --color-rose-light: #e8b0a8;
+  --color-charcoal: #2c2c2c;
+  --color-warm-gray: #6b6560;
+
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-inter);
+}
+
+body {
+  background-color: #faf8f5;
+  color: #2c2c2c;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+/* Category card styles used in schedule */
+.category-pilates {
+  background-color: #f0f7f0;
+  border-left: 4px solid #7c9a7e;
+}
+.category-belly-dancing {
+  background-color: #fdf3f2;
+  border-left: 4px solid #c9847a;
+}
+.category-stretching {
+  background-color: #fefce8;
+  border-left: 4px solid #f59e0b;
+}
+.category-massage {
+  background-color: #f5f3ff;
+  border-left: 4px solid #8b5cf6;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom focus styles */
+*:focus-visible {
+  outline: 2px solid #7c9a7e;
+  outline-offset: 2px;
+}
