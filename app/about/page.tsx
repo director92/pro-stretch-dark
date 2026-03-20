@@ -1,205 +1,204 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 
 const values = [
   {
     icon: '✦',
-    title: 'Movement as Medicine',
+    title: 'Flexibility is a Skill',
     description:
-      'We believe the body heals when it moves well. Every session — whether a group class or a private kinesiology appointment — is designed to improve how you feel, recover, and perform in your everyday life.',
+      "Most people think suppleness is something you're born with. Diana's life is proof that it isn't. It's built — systematically, with the right guidance. That belief is at the core of everything we do at Pro Stretch.",
   },
   {
     icon: '◇',
     title: 'Expert, Personalized Care',
     description:
-      'Our team brings real credentials and genuine passion to every session. Diana Cherkashin is a certified kinesiologist. Nadia Cherkashin is a certified massotherapist. Dance Academy N brings years of professional dance training. You are in good hands.',
+      "Diana holds a B.Sc. in Kinesiology from the Université de Montréal and brings over 20 years of elite athletic experience to every session. You're not getting generic programming — you're getting a plan built around your body.",
   },
   {
     icon: '✿',
     title: 'A Space for Everyone',
     description:
-      'Pro Stretch Studio is for athletes, kids, adults recovering from injury, and anyone who wants to move better. We welcome all ages, backgrounds, and fitness levels — no judgment, no intimidation, just progress.',
+      'Pro Stretch Studio is for athletes, desk workers, people recovering from injury, and everyone in between. The methods Diana developed for elite competition are now available to anyone who wants to move better and feel stronger.',
   },
 ];
 
 const timeline = [
   {
+    year: '2004',
+    title: 'The athlete years begin',
+    body: "Diana begins competing in rhythmic gymnastics at an elite level — a discipline that demands extraordinary flexibility, precision, and resilience. Over the next decade, she becomes an 8-time Québec provincial champion while simultaneously training in classical ballet at the École Supérieure de Ballet du Québec.",
+  },
+  {
+    year: '2012',
+    title: 'Becoming her own specialist',
+    body: "Years of competing every weekend with no recovery time force Diana to develop her own approach to injury management. Her extreme flexibility places her outside the range of standard clinical protocols — so she studies her own body, tests methods, and builds a system that actually works.",
+  },
+  {
+    year: '2016',
+    title: 'The coaching begins',
+    body: "Diana starts sharing what she's learned — first with fellow athletes, then with a wider community. The results speak for themselves. People who had struggled with pain, stiffness, and limited mobility begin moving freely again.",
+  },
+  {
     year: '2019',
-    title: 'Pro Stretch Studio is born',
-    body: 'Diana Cherkashin, certified kinesiologist, opens Pro Stretch Studio in Montréal with a clear vision: help people move better, recover faster, and feel stronger through expert kinesiology and guided movement.',
+    title: 'The science catches up',
+    body: "Diana formalizes her knowledge with a B.Sc. in Kinesiology from the Université de Montréal — merging two decades of lived experience with clinical science. The foundation for Pro Stretch is officially in place.",
   },
   {
-    year: '2021',
-    title: 'Nadia joins the team',
-    body: 'Certified massotherapist Nadia Cherkashin joins Pro Stretch, adding deep tissue and sports massage to the offering — along with insurance-covered sessions for clients needing therapeutic care.',
-  },
-  {
-    year: '2022',
-    title: 'Dance Academy N launches',
-    body: 'The studio expands with Dance Academy N — belly dance group classes, children\'s dance programs, and special event performances, bringing a new dimension of movement and joy to the community.',
-  },
-  {
-    year: '2024',
-    title: 'Growing in Montréal',
-    body: 'Now based at 4865 Rue Jean-Talon O, the studio continues to grow with expanded class offerings, new instructors, and a growing community of clients of all ages and fitness levels.',
+    year: '2020',
+    title: 'Pro Stretch Studio opens',
+    body: "Pro Stretch MTL opens its doors in Montréal. The vision: a boutique studio where the movement methods Diana spent 20 years developing are available to everyone — not just elite athletes. Private sessions, personalized programming, real results.",
   },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen">
-      {/* Hero */}
-      <section className="relative bg-cream-dark py-20 md:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-5"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 70% 50%, #7c9a7e 0%, transparent 60%)',
-          }}
-        />
+    <div className="min-h-screen" style={{ background: '#1c1008', color: '#f5f0e8' }}>
+
+      {/* Hero — dark */}
+      <section className="relative py-20 md:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{ background: '#1c1008' }}>
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 70% 50%, #c9a35d 0%, transparent 60%)' }} />
         <div className="relative max-w-4xl mx-auto text-center">
-          <p className="text-sage text-sm font-semibold uppercase tracking-[0.2em] mb-4">
-            Our Story
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] mb-4" style={{ color: '#c9a35d' }}>
+            The Story Behind Pro Stretch
           </p>
-          <h1
-            className="text-4xl md:text-6xl text-charcoal mb-6 leading-tight"
-            style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
-          >
-            A Studio Built on Belief
+          <h1 className="text-4xl md:text-6xl mb-6 leading-tight" style={{ fontFamily: 'var(--font-playfair), Georgia, serif', color: '#f5f0e8' }}>
+            Built from 20 years<br />
+            <em style={{ color: '#c9a35d' }}>of living it</em>
           </h1>
-          <p className="text-warm-gray text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
-            Pro Stretch Studio was built on a simple belief: that expert movement guidance
-            should be accessible, personalized, and delivered in a space where everyone
-            feels welcome — from kids to competitive athletes to those recovering from injury.
+          <p className="text-lg md:text-xl leading-relaxed max-w-2xl mx-auto" style={{ color: 'rgba(245,240,232,0.85)' }}>
+            Pro Stretch Studio exists because Diana Cherkashin spent two decades as an elite
+            athlete learning what the body truly needs — and realized that knowledge
+            shouldn&apos;t be reserved for competitive sport.
           </p>
         </div>
       </section>
 
-      {/* Story section */}
+      {/* Diana's story — dark */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           <div>
-            <h2
-              className="text-3xl md:text-4xl text-charcoal mb-6"
-              style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
-            >
-              More than a studio — a community
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] mb-4" style={{ color: '#c9a35d' }}>
+              Meet Diana
+            </p>
+            <h2 className="text-3xl md:text-4xl mb-8 leading-tight" style={{ fontFamily: 'var(--font-playfair), Georgia, serif', color: '#f5f0e8' }}>
+              8× Québec champion.<br />
+              <em style={{ color: '#c9a35d' }}>Kinesiologist. Founder.</em>
             </h2>
-            <div className="space-y-4 text-warm-gray leading-relaxed">
+            <div className="space-y-5 leading-relaxed" style={{ color: 'rgba(245,240,232,0.85)' }}>
               <p>
-                Pro Stretch Studio was founded by Diana Cherkashin, a certified kinesiologist
-                with a passion for helping people move better and live without pain. What
-                started as personalized kinesiology sessions has grown into a full wellness hub
-                in the heart of Montréal.
+                Before Diana Cherkashin was a kinesiologist or a studio founder, she was a
+                competitive rhythmic gymnast — an <strong style={{ color: '#f5f0e8' }}>8-time Québec provincial champion</strong> who
+                simultaneously trained in classical ballet at the École Supérieure de Ballet
+                du Québec. Two disciplines, one body, pushed to its absolute limits.
               </p>
               <p>
-                Today the studio offers one-on-one kinesiology, massotherapy with insurance
-                receipts, group stretch and Pilates classes, and a full dance program through
-                Dance Academy N — belly dance, children&apos;s classes, workshops, and
-                performances for events.
+                Competing every weekend left almost no time to recover. When injuries came,
+                standard clinical protocols didn&apos;t apply — Diana&apos;s flexibility was simply
+                beyond what most therapists had encountered. So she did what her training
+                had taught her: she got methodical. She studied her own body, tested
+                approaches, and built a system that actually worked.
               </p>
               <p>
-                Every service is built around the same core belief: that movement is medicine,
-                and that everyone — regardless of age, fitness level, or background —
-                deserves access to expert guidance in a welcoming space.
+                What she built over those years — a deeply intuitive, science-backed
+                approach to flexibility, mobility, and injury recovery — became the foundation
+                of Pro Stretch Studio.
+              </p>
+              <p>
+                In 2019 she graduated with a <strong style={{ color: '#f5f0e8' }}>B.Sc. in Kinesiology from the Université de
+                Montréal</strong>, formalizing two decades of embodied knowledge. In 2020, she opened
+                the doors to Pro Stretch MTL with one clear mission: <strong style={{ color: '#f5f0e8' }}>make the tools of elite
+                movement accessible to everyone.</strong>
               </p>
             </div>
+
+            {/* Quote */}
+            <blockquote className="mt-10 pl-6" style={{ borderLeft: '4px solid #c9a35d' }}>
+              <p className="text-xl italic leading-relaxed" style={{ fontFamily: 'var(--font-playfair), Georgia, serif', color: '#e8d5a8' }}>
+                &ldquo;I spent 20 years learning what my body needed. Now I&apos;m here to help you understand yours.&rdquo;
+              </p>
+              <footer className="mt-3 text-sm uppercase tracking-wider" style={{ color: 'rgba(245,240,232,0.65)' }}>
+                — Diana Cherkashin, Founder
+              </footer>
+            </blockquote>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-2 gap-6">
-            {[
-              { value: '5+', label: 'Years of community', color: 'bg-sage' },
-              { value: '4', label: 'Expert instructors', color: 'bg-rose' },
-              { value: '18+', label: 'Classes each week', color: 'bg-sage' },
-              { value: '200+', label: 'Active members', color: 'bg-rose' },
-            ].map((stat) => (
-              <div
-                key={stat.label}
-                className="bg-white rounded-2xl p-6 shadow-sm border border-cream-dark text-center"
-              >
-                <div
-                  className={`w-12 h-12 rounded-full ${stat.color} flex items-center justify-center mx-auto mb-3`}
-                />
-                <p
-                  className="text-4xl font-bold text-charcoal mb-1"
-                  style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
-                >
-                  {stat.value}
-                </p>
-                <p className="text-xs text-warm-gray uppercase tracking-wider">{stat.label}</p>
-              </div>
-            ))}
+          {/* Stats + credentials */}
+          <div className="space-y-6">
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { value: '8×', label: 'Québec Provincial Champion' },
+                { value: '20+', label: 'Years of Movement Experience' },
+                { value: 'B.Sc.', label: 'Kinesiology — UdeM' },
+                { value: '2020', label: 'Pro Stretch Studio Founded' },
+              ].map((stat) => (
+                <div key={stat.label} className="rounded-2xl p-6 text-center" style={{ background: '#241608', border: '1px solid rgba(201,163,93,0.18)' }}>
+                  <p className="text-3xl font-bold mb-2" style={{ fontFamily: 'var(--font-playfair), Georgia, serif', color: '#c9a35d' }}>
+                    {stat.value}
+                  </p>
+                  <p className="text-xs uppercase tracking-wider leading-snug" style={{ color: 'rgba(245,240,232,0.8)' }}>{stat.label}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Credentials list */}
+            <div className="rounded-2xl p-8" style={{ background: '#241608', border: '1px solid rgba(201,163,93,0.18)' }}>
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] mb-5" style={{ color: '#c9a35d' }}>Credentials & Background</p>
+              <ul className="space-y-3">
+                {[
+                  '8× Québec Rhythmic Gymnastics Champion',
+                  'Classical Ballet — École Supérieure de Ballet du Québec',
+                  'B.Sc. Kinesiology — Université de Montréal, 2019',
+                  'Certified Kinesiologist',
+                  'Founder, Pro Stretch MTL — Est. 2020',
+                  'Competing & coaching experience since 2004',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-sm" style={{ color: 'rgba(245,240,232,0.9)' }}>
+                    <span className="mt-0.5 flex-shrink-0" style={{ color: '#c9a35d' }}>✦</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Values */}
-      <section className="bg-cream-dark py-20 px-4 sm:px-6 lg:px-8">
+      {/* Values — dark */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8" style={{ background: '#150e06', borderTop: '1px solid rgba(201,163,93,0.15)' }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-sage text-sm font-semibold uppercase tracking-[0.2em] mb-3">
-              What Guides Us
-            </p>
-            <h2
-              className="text-3xl md:text-4xl text-charcoal"
-              style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
-            >
-              Our Values
-            </h2>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] mb-3" style={{ color: '#c9a35d' }}>What Guides Us</p>
+            <h2 className="text-3xl md:text-4xl" style={{ fontFamily: 'var(--font-playfair), Georgia, serif', color: '#f5f0e8' }}>Our Values</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {values.map((value) => (
-              <div
-                key={value.title}
-                className="bg-white rounded-2xl p-8 shadow-sm border border-cream-dark"
-              >
-                <div className="text-3xl mb-4 text-sage">{value.icon}</div>
-                <h3
-                  className="text-xl text-charcoal mb-3"
-                  style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
-                >
-                  {value.title}
-                </h3>
-                <p className="text-warm-gray text-sm leading-relaxed">{value.description}</p>
+              <div key={value.title} className="rounded-2xl p-8" style={{ background: '#1c1008', border: '1px solid rgba(201,163,93,0.18)' }}>
+                <div className="text-2xl mb-4" style={{ color: '#c9a35d' }}>{value.icon}</div>
+                <h3 className="text-xl mb-3" style={{ fontFamily: 'var(--font-playfair), Georgia, serif', color: '#f5f0e8' }}>{value.title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: 'rgba(245,240,232,0.85)' }}>{value.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Timeline */}
+      {/* Timeline — dark */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center mb-14">
-          <p className="text-sage text-sm font-semibold uppercase tracking-[0.2em] mb-3">
-            The Journey
-          </p>
-          <h2
-            className="text-3xl md:text-4xl text-charcoal"
-            style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
-          >
-            How We Got Here
-          </h2>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] mb-3" style={{ color: '#c9a35d' }}>The Journey</p>
+          <h2 className="text-3xl md:text-4xl" style={{ fontFamily: 'var(--font-playfair), Georgia, serif', color: '#f5f0e8' }}>How We Got Here</h2>
         </div>
         <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-6 top-0 bottom-0 w-px bg-cream-dark hidden sm:block" />
+          <div className="absolute left-6 top-0 bottom-0 w-px hidden sm:block" style={{ background: 'rgba(201,163,93,0.2)' }} />
           <div className="space-y-10">
-            {timeline.map((item, i) => (
+            {timeline.map((item) => (
               <div key={item.year} className="flex gap-6">
-                <div className="flex-shrink-0 w-12 h-12 rounded-full bg-sage flex items-center justify-center text-white text-xs font-bold z-10 shadow-md">
+                <div className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-xs font-bold z-10 shadow-md" style={{ background: '#c9a35d', color: '#0d0804' }}>
                   {item.year.slice(2)}
                 </div>
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-cream-dark flex-1">
-                  <p className="text-xs font-semibold text-sage uppercase tracking-wider mb-1">
-                    {item.year}
-                  </p>
-                  <h3
-                    className="text-lg text-charcoal mb-2"
-                    style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
-                  >
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-warm-gray leading-relaxed">{item.body}</p>
+                <div className="rounded-2xl p-6 flex-1" style={{ background: '#1c1008', border: '1px solid rgba(201,163,93,0.15)' }}>
+                  <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: '#c9a35d' }}>{item.year}</p>
+                  <h3 className="text-lg mb-2" style={{ fontFamily: 'var(--font-playfair), Georgia, serif', color: '#f5f0e8' }}>{item.title}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: 'rgba(245,240,232,0.85)' }}>{item.body}</p>
                 </div>
               </div>
             ))}
@@ -207,34 +206,25 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-sage py-20 px-4 sm:px-6 lg:px-8 text-center text-white">
-        <h2
-          className="text-3xl md:text-4xl mb-4"
-          style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
-        >
-          Come find your practice
+      {/* CTA — dark */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 text-center" style={{ background: '#c9a35d' }}>
+        <h2 className="text-3xl md:text-4xl mb-4" style={{ fontFamily: 'var(--font-playfair), Georgia, serif', color: '#0d0804' }}>
+          Ready to move better?
         </h2>
-        <p className="text-sage-light mb-10 max-w-md mx-auto">
-          Whether you're a beginner or a seasoned practitioner, there's a place for you here.
+        <p className="mb-10 max-w-md mx-auto" style={{ color: 'rgba(13,8,4,0.7)' }}>
+          Whether you&apos;re recovering from injury, looking to improve performance,
+          or simply want to feel better in your body — Diana is here to help.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link
-            href="/book"
-            className="inline-flex items-center justify-center bg-white text-sage px-8 py-4 rounded-full font-medium hover:bg-cream transition-colors shadow-md"
-          >
+          <Link href="/book" className="inline-flex items-center justify-center px-8 py-4 rounded-full font-medium shadow-md transition-colors" style={{ background: '#0d0804', color: '#c9a35d' }}>
             Book a Session
           </Link>
-          <Link
-            href="/schedule"
-            className="inline-flex items-center justify-center border-2 border-white text-white px-8 py-4 rounded-full font-medium hover:bg-white hover:text-sage transition-all"
-          >
-            View the Schedule
+          <Link href="/services" className="inline-flex items-center justify-center px-8 py-4 rounded-full font-medium transition-all" style={{ border: '2px solid #0d0804', color: '#0d0804' }}>
+            View Services
           </Link>
         </div>
       </section>
+
     </div>
   );
 }
-
-

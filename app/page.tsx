@@ -3,13 +3,6 @@ import { services } from '@/data/services';
 import { instructors } from '@/data/instructors';
 import { schedule } from '@/data/schedule';
 
-const categoryIcons: Record<string, string> = {
-  pilates: '✦',
-  'belly-dancing': '✿',
-  stretching: '◇',
-  massage: '◈',
-};
-
 const categoryLabels: Record<string, string> = {
   pilates: 'Pilates',
   'belly-dancing': 'Belly Dancing',
@@ -19,8 +12,8 @@ const categoryLabels: Record<string, string> = {
 
 const categoryColors: Record<string, string> = {
   pilates: '#C17B5C',
-  'belly-dancing': '#2B0010',
-  stretching: '#9E6B7A',
+  'belly-dancing': '#9E6B7A',
+  stretching: '#8a6050',
   massage: '#B8945A',
 };
 
@@ -32,28 +25,40 @@ export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative bg-cream-dark overflow-hidden">
+      <section
+        className="relative overflow-hidden"
+        style={{ backgroundColor: '#150e06' }}
+      >
         <div
           className="absolute inset-0 opacity-10"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 20% 50%, #7c9a7e 0%, transparent 50%), radial-gradient(circle at 80% 20%, #c9847a 0%, transparent 50%)',
+              'radial-gradient(circle at 20% 50%, #c9a35d 0%, transparent 50%), radial-gradient(circle at 80% 20%, #a8833a 0%, transparent 50%)',
           }}
         />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-36">
           <div className="max-w-3xl">
-            <p className="text-sage text-sm font-semibold uppercase tracking-[0.2em] mb-4">
+            <p
+              className="text-sm font-semibold uppercase tracking-[0.2em] mb-4"
+              style={{ color: '#c9a35d' }}
+            >
               Boutique Wellness Studio
             </p>
             <h1
-              className="text-5xl md:text-7xl text-charcoal leading-tight mb-6"
-              style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
+              className="text-5xl md:text-7xl leading-tight mb-6"
+              style={{
+                fontFamily: 'var(--font-playfair), Georgia, serif',
+                color: '#f5f0e8',
+              }}
             >
               Move.{' '}
-              <span className="text-sage">Breathe.</span>{' '}
+              <span style={{ color: '#c9a35d' }}>Breathe.</span>{' '}
               Transform.
             </h1>
-            <p className="text-lg md:text-xl text-warm-gray leading-relaxed mb-10 max-w-xl">
+            <p
+              className="text-lg md:text-xl leading-relaxed mb-10 max-w-xl"
+              style={{ color: 'rgba(245,240,232,0.75)' }}
+            >
               Discover a sanctuary where expert-led Pilates, Belly Dancing, guided
               Stretching, and healing Massage come together to elevate your
               wellbeing.
@@ -61,13 +66,15 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/book"
-                className="inline-flex items-center justify-center bg-sage text-white px-8 py-4 rounded-full text-base font-medium hover:bg-sage-dark transition-all duration-200 shadow-md hover:shadow-lg"
+                className="inline-flex items-center justify-center px-8 py-4 rounded-full text-base font-medium transition-all duration-200 shadow-md hover:shadow-lg"
+                style={{ backgroundColor: '#c9a35d', color: '#0d0804' }}
               >
                 Book a Session
               </Link>
               <Link
                 href="/schedule"
-                className="inline-flex items-center justify-center border-2 border-sage text-sage px-8 py-4 rounded-full text-base font-medium hover:bg-sage hover:text-white transition-all duration-200"
+                className="inline-flex items-center justify-center border-2 px-8 py-4 rounded-full text-base font-medium transition-all duration-200"
+                style={{ borderColor: '#c9a35d', color: '#c9a35d' }}
               >
                 View Schedule
               </Link>
@@ -80,49 +87,71 @@ export default function Home() {
             className="w-full h-full"
             style={{
               background:
-                'linear-gradient(135deg, transparent 40%, rgba(124,154,126,0.08) 40%)',
+                'linear-gradient(135deg, transparent 40%, rgba(201,163,93,0.05) 40%)',
             }}
           />
         </div>
       </section>
 
       {/* Services overview */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section
+        className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+      >
         <div className="text-center mb-14">
-          <p className="text-sage text-sm font-semibold uppercase tracking-[0.2em] mb-3">
+          <p
+            className="text-sm font-semibold uppercase tracking-[0.2em] mb-3"
+            style={{ color: '#c9a35d' }}
+          >
             What We Offer
           </p>
           <h2
-            className="text-3xl md:text-4xl text-charcoal"
-            style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
+            className="text-3xl md:text-4xl"
+            style={{
+              fontFamily: 'var(--font-playfair), Georgia, serif',
+              color: '#f5f0e8',
+            }}
           >
-            Classes & Private Sessions
+            Classes &amp; Private Sessions
           </h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {featuredServices.map((service) => (
             <div
               key={service.id}
-              className="bg-white rounded-2xl p-6 shadow-sm border border-cream-dark hover:shadow-md transition-shadow duration-200 flex flex-col"
+              className="rounded-2xl p-6 hover:shadow-md transition-shadow duration-200 flex flex-col"
+              style={{
+                backgroundColor: '#241608',
+                border: '1px solid rgba(201,163,93,0.18)',
+              }}
             >
               <div
                 className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4"
-                style={{ backgroundColor: '#f0f7f0' }}
+                style={{ backgroundColor: 'rgba(201,163,93,0.12)' }}
               >
                 {service.icon}
               </div>
               <h3
-                className="text-lg text-charcoal mb-2"
-                style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
+                className="text-lg mb-2"
+                style={{
+                  fontFamily: 'var(--font-playfair), Georgia, serif',
+                  color: '#f5f0e8',
+                }}
               >
                 {service.name}
               </h3>
-              <p className="text-sm text-warm-gray leading-relaxed flex-1 mb-4">
+              <p
+                className="text-sm leading-relaxed flex-1 mb-4"
+                style={{ color: 'rgba(245,240,232,0.65)' }}
+              >
                 {service.description.substring(0, 100)}...
               </p>
               <div className="flex items-center justify-between">
-                <span className="text-sage font-semibold">${service.price}</span>
-                <span className="text-xs text-warm-gray">{service.duration} min</span>
+                <span className="font-semibold" style={{ color: '#c9a35d' }}>
+                  ${service.price}
+                </span>
+                <span className="text-xs" style={{ color: 'rgba(245,240,232,0.55)' }}>
+                  {service.duration} min
+                </span>
               </div>
             </div>
           ))}
@@ -130,7 +159,8 @@ export default function Home() {
         <div className="text-center mt-10">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-sage font-medium hover:text-sage-dark transition-colors"
+            className="inline-flex items-center gap-2 font-medium transition-colors"
+            style={{ color: '#c9a35d' }}
           >
             View all services
             <span aria-hidden>→</span>
@@ -139,15 +169,21 @@ export default function Home() {
       </section>
 
       {/* Weekly highlights */}
-      <section className="bg-cream-dark py-20 px-4 sm:px-6 lg:px-8">
+      <section className="py-20 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: '#150e06' }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-sage text-sm font-semibold uppercase tracking-[0.2em] mb-3">
+            <p
+              className="text-sm font-semibold uppercase tracking-[0.2em] mb-3"
+              style={{ color: '#c9a35d' }}
+            >
               This Week
             </p>
             <h2
-              className="text-3xl md:text-4xl text-charcoal"
-              style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
+              className="text-3xl md:text-4xl"
+              style={{
+                fontFamily: 'var(--font-playfair), Georgia, serif',
+                color: '#f5f0e8',
+              }}
             >
               Upcoming Classes
             </h2>
@@ -156,33 +192,48 @@ export default function Home() {
             {weeklyHighlights.map((cls) => (
               <div
                 key={cls.id}
-                className={`category-${cls.category} rounded-xl p-5`}
+                className="rounded-xl p-5"
+                style={{
+                  backgroundColor: '#241608',
+                  borderLeft: `4px solid ${categoryColors[cls.category] ?? '#c9a35d'}`,
+                }}
               >
                 <div className="flex items-start justify-between mb-3">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-warm-gray mb-1">
+                    <p
+                      className="text-xs font-semibold uppercase tracking-wider mb-1"
+                      style={{ color: 'rgba(245,240,232,0.55)' }}
+                    >
                       {cls.day} · {cls.time}
                     </p>
                     <h3
-                      className="text-base text-charcoal"
-                      style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
+                      className="text-base"
+                      style={{
+                        fontFamily: 'var(--font-playfair), Georgia, serif',
+                        color: '#f5f0e8',
+                      }}
                     >
                       {cls.className}
                     </h3>
                   </div>
                   <span
-                    className="text-xs px-2 py-1 rounded-full text-white font-medium"
-                    style={{ backgroundColor: categoryColors[cls.category] }}
+                    className="text-xs px-2 py-1 rounded-full font-medium"
+                    style={{
+                      backgroundColor: categoryColors[cls.category] ?? '#c9a35d',
+                      color: '#fff',
+                    }}
                   >
                     {categoryLabels[cls.category]}
                   </span>
                 </div>
-                <p className="text-sm text-warm-gray">
+                <p className="text-sm" style={{ color: 'rgba(245,240,232,0.65)' }}>
                   with {cls.instructor} · {cls.duration} min
                 </p>
-                <p className="text-xs mt-2 text-warm-gray">
+                <p className="text-xs mt-2" style={{ color: 'rgba(245,240,232,0.55)' }}>
                   {cls.spotsLeft <= 3 ? (
-                    <span className="text-rose font-medium">{cls.spotsLeft} spots left</span>
+                    <span style={{ color: '#e8d5a8', fontWeight: 500 }}>
+                      {cls.spotsLeft} spots left
+                    </span>
                   ) : (
                     <span>{cls.spotsLeft} spots available</span>
                   )}
@@ -193,7 +244,8 @@ export default function Home() {
           <div className="text-center mt-10">
             <Link
               href="/schedule"
-              className="inline-flex items-center justify-center bg-charcoal text-white px-8 py-4 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center justify-center px-8 py-4 rounded-full text-sm font-medium transition-colors"
+              style={{ backgroundColor: '#c9a35d', color: '#0d0804' }}
             >
               Full Weekly Schedule
             </Link>
@@ -204,22 +256,25 @@ export default function Home() {
       {/* Instructors preview */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="text-center mb-14">
-          <p className="text-sage text-sm font-semibold uppercase tracking-[0.2em] mb-3">
+          <p
+            className="text-sm font-semibold uppercase tracking-[0.2em] mb-3"
+            style={{ color: '#c9a35d' }}
+          >
             Expert Guidance
           </p>
           <h2
-            className="text-3xl md:text-4xl text-charcoal"
-            style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
+            className="text-3xl md:text-4xl"
+            style={{
+              fontFamily: 'var(--font-playfair), Georgia, serif',
+              color: '#f5f0e8',
+            }}
           >
             Meet Your Instructors
           </h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {featuredInstructors.map((instructor) => (
-            <div
-              key={instructor.id}
-              className="text-center group"
-            >
+            <div key={instructor.id} className="text-center group">
               <div
                 className={`w-20 h-20 rounded-full ${instructor.colorClass} flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-md group-hover:scale-105 transition-transform duration-200`}
                 style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
@@ -227,13 +282,18 @@ export default function Home() {
                 {instructor.initials}
               </div>
               <h3
-                className="text-lg text-charcoal mb-1"
-                style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
+                className="text-lg mb-1"
+                style={{
+                  fontFamily: 'var(--font-playfair), Georgia, serif',
+                  color: '#f5f0e8',
+                }}
               >
                 {instructor.name}
               </h3>
-              <p className="text-sm text-sage font-medium mb-3">{instructor.specialty}</p>
-              <p className="text-sm text-warm-gray leading-relaxed">
+              <p className="text-sm font-medium mb-3" style={{ color: '#c9a35d' }}>
+                {instructor.specialty}
+              </p>
+              <p className="text-sm leading-relaxed" style={{ color: 'rgba(245,240,232,0.65)' }}>
                 {instructor.bio.substring(0, 90)}...
               </p>
             </div>
@@ -242,7 +302,8 @@ export default function Home() {
         <div className="text-center mt-10">
           <Link
             href="/instructors"
-            className="inline-flex items-center gap-2 text-sage font-medium hover:text-sage-dark transition-colors"
+            className="inline-flex items-center gap-2 font-medium transition-colors"
+            style={{ color: '#c9a35d' }}
           >
             Meet the full team
             <span aria-hidden>→</span>
@@ -251,8 +312,11 @@ export default function Home() {
       </section>
 
       {/* Stats */}
-      <section className="bg-sage py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8 text-center text-white">
+      <section
+        className="py-16 px-4 sm:px-6 lg:px-8"
+        style={{ backgroundColor: '#241608', borderTop: '1px solid rgba(201,163,93,0.15)', borderBottom: '1px solid rgba(201,163,93,0.15)' }}
+      >
+        <div className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
           {[
             { value: '5+', label: 'Years in the community' },
             { value: '4', label: 'Expert instructors' },
@@ -262,11 +326,19 @@ export default function Home() {
             <div key={stat.label}>
               <p
                 className="text-4xl md:text-5xl font-bold mb-2"
-                style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
+                style={{
+                  fontFamily: 'var(--font-playfair), Georgia, serif',
+                  color: '#c9a35d',
+                }}
               >
                 {stat.value}
               </p>
-              <p className="text-sm text-sage-light uppercase tracking-wider">{stat.label}</p>
+              <p
+                className="text-sm uppercase tracking-wider"
+                style={{ color: 'rgba(245,240,232,0.65)' }}
+              >
+                {stat.label}
+              </p>
             </div>
           ))}
         </div>
@@ -275,29 +347,37 @@ export default function Home() {
       {/* CTA */}
       <section className="py-24 px-4 sm:px-6 lg:px-8 text-center">
         <div className="max-w-2xl mx-auto">
-          <p className="text-rose text-sm font-semibold uppercase tracking-[0.2em] mb-4">
+          <p
+            className="text-sm font-semibold uppercase tracking-[0.2em] mb-4"
+            style={{ color: '#c9a35d' }}
+          >
             Ready to begin?
           </p>
           <h2
-            className="text-3xl md:text-5xl text-charcoal mb-6 leading-tight"
-            style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}
+            className="text-3xl md:text-5xl mb-6 leading-tight"
+            style={{
+              fontFamily: 'var(--font-playfair), Georgia, serif',
+              color: '#f5f0e8',
+            }}
           >
             Your transformation starts with one session.
           </h2>
-          <p className="text-warm-gray text-lg mb-10">
+          <p className="text-lg mb-10" style={{ color: 'rgba(245,240,232,0.7)' }}>
             Whether you're new to wellness or deepening an existing practice, we have a
             class or private session perfectly suited to you.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link
               href="/book"
-              className="inline-flex items-center justify-center bg-rose text-white px-8 py-4 rounded-full text-base font-medium hover:bg-rose-dark transition-colors shadow-md"
+              className="inline-flex items-center justify-center px-8 py-4 rounded-full text-base font-medium transition-colors shadow-md"
+              style={{ backgroundColor: '#c9a35d', color: '#0d0804' }}
             >
               Book Your First Session
             </Link>
             <Link
               href="/about"
-              className="inline-flex items-center justify-center border-2 border-charcoal text-charcoal px-8 py-4 rounded-full text-base font-medium hover:bg-charcoal hover:text-white transition-all duration-200"
+              className="inline-flex items-center justify-center border-2 px-8 py-4 rounded-full text-base font-medium transition-all duration-200"
+              style={{ borderColor: 'rgba(201,163,93,0.5)', color: '#f5f0e8' }}
             >
               Our Story
             </Link>

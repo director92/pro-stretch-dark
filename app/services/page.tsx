@@ -1,4 +1,4 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import { services } from '@/data/services';
 import { instructors } from '@/data/instructors';
 
@@ -11,102 +11,182 @@ export default function ServicesPage() {
   const getInstructors = (ids: string[]) =>
     instructors.filter((i) => ids.includes(i.id));
 
-  const ServiceCard = ({ service, color = 'sage', isPrivate = false }: { service: typeof services[0], color?: string, isPrivate?: boolean }) => {
+  const ServiceCard = ({
+    service,
+    variant = 'sage',
+    isPrivate = false,
+  }: {
+    service: typeof services[0];
+    variant?: 'sage' | 'dance' | 'private';
+    isPrivate?: boolean;
+  }) => {
     const serviceInstructors = getInstructors(service.instructors);
-    const bgIcon = isPrivate ? '#fdf3f2' : color === 'purple' ? '#f5f0ff' : '#f0f7f0';
-    const badgeColor = isPrivate ? 'text-rose bg-red-50' : color === 'purple' ? 'text-rose bg-rose/10' : 'text-sage bg-cream-dark';
-    const badgeText = isPrivate ? 'Private' : 'Group';
-    const btnColor = isPrivate ? 'bg-rose hover:bg-rose-dark' : color === 'purple' ? 'bg-rose hover:bg-rose-dark' : 'bg-sage hover:bg-sage-dark';
+    const priceColor = '#c9a35d';
 
     return (
-      <div className="bg-white rounded-2xl p-7 shadow-sm border border-cream-dark hover:shadow-md transition-all duration-200 flex flex-col">
+      <div
+        className="rounded-2xl p-7 hover:shadow-md transition-all duration-200 flex flex-col"
+        style={{
+          backgroundColor: '#241608',
+          border: '1px solid rgba(201,163,93,0.18)',
+        }}
+      >
         <div className="flex items-start justify-between mb-5">
-          <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" style={{ backgroundColor: bgIcon }}>
+          <div
+            className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
+            style={{ backgroundColor: 'rgba(201,163,93,0.12)' }}
+          >
             {service.icon}
           </div>
-          <span className={`text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full ${badgeColor}`}>
-            {badgeText}
+          <span
+            className="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full"
+            style={{ color: '#c9a35d', backgroundColor: 'rgba(201,163,93,0.12)' }}
+          >
+            {isPrivate ? 'Private' : 'Group'}
           </span>
         </div>
-        <h3 className="text-xl text-charcoal mb-3" style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}>
+        <h3
+          className="text-xl mb-3"
+          style={{ fontFamily: 'var(--font-playfair), Georgia, serif', color: '#f5f0e8' }}
+        >
           {service.name}
         </h3>
-        <p className="text-sm text-warm-gray leading-relaxed flex-1 mb-6">{service.description}</p>
-        <div className="border-t border-cream-dark pt-5 space-y-3">
+        <p
+          className="text-sm leading-relaxed flex-1 mb-6"
+          style={{ color: 'rgba(245,240,232,0.65)' }}
+        >
+          {service.description}
+        </p>
+        <div
+          className="pt-5 space-y-3"
+          style={{ borderTop: '1px solid rgba(201,163,93,0.15)' }}
+        >
           <div className="flex justify-between text-sm">
-            <span className="text-warm-gray">Duration</span>
-            <span className="font-medium text-charcoal">{service.duration} min</span>
+            <span style={{ color: 'rgba(245,240,232,0.65)' }}>Duration</span>
+            <span className="font-medium" style={{ color: '#f5f0e8' }}>
+              {service.duration} min
+            </span>
           </div>
           {service.price > 0 && (
             <div className="flex justify-between text-sm items-baseline">
-              <span className="text-warm-gray">Price</span>
-              <span className={`text-lg font-bold ${isPrivate ? 'text-rose' : color === 'purple' ? 'text-rose' : 'text-sage'}`}>
-                ${service.price}<span className="text-xs font-normal text-warm-gray">+ tax</span>
+              <span style={{ color: 'rgba(245,240,232,0.65)' }}>Price</span>
+              <span className="text-lg font-bold" style={{ color: priceColor }}>
+                ${service.price}
+                <span
+                  className="text-xs font-normal"
+                  style={{ color: 'rgba(245,240,232,0.55)' }}
+                >
+                  + tax
+                </span>
               </span>
             </div>
           )}
           <div>
-            <p className="text-xs text-warm-gray mb-2">{isPrivate ? 'Available with' : 'Taught by'}</p>
+            <p className="text-xs mb-2" style={{ color: 'rgba(245,240,232,0.55)' }}>
+              {isPrivate ? 'Available with' : 'Taught by'}
+            </p>
             <div className="flex gap-2 flex-wrap">
               {serviceInstructors.map((ins) => (
-                <span key={ins.id} className="text-xs px-2 py-1 rounded-full bg-cream-dark text-charcoal">{ins.name}</span>
+                <span
+                  key={ins.id}
+                  className="text-xs px-2 py-1 rounded-full"
+                  style={{
+                    backgroundColor: 'rgba(201,163,93,0.1)',
+                    color: '#e8d5a8',
+                    border: '1px solid rgba(201,163,93,0.2)',
+                  }}
+                >
+                  {ins.name}
+                </span>
               ))}
             </div>
           </div>
         </div>
-        <Link href={`/book?service=${service.id}`} className={`mt-6 w-full inline-flex items-center justify-center text-white py-3 rounded-xl font-medium text-sm transition-colors ${btnColor}`}>
+        <Link
+          href={`/book?service=${service.id}`}
+          className="mt-6 w-full inline-flex items-center justify-center py-3 rounded-xl font-medium text-sm transition-colors"
+          style={{ backgroundColor: '#c9a35d', color: '#0d0804' }}
+        >
           {isPrivate ? 'Book This Session' : 'Book This Class'}
         </Link>
       </div>
     );
   };
 
-  const SectionTitle = ({ title, subtitle }: { title: string, subtitle?: string }) => (
+  const SectionTitle = ({ title, subtitle }: { title: string; subtitle?: string }) => (
     <div className="mb-10">
       <div className="flex items-center gap-4 mb-3">
-        <div className="h-px flex-1 bg-cream-dark" />
-        <h2 className="text-2xl md:text-3xl text-charcoal px-4" style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}>
+        <div className="h-px flex-1" style={{ backgroundColor: 'rgba(201,163,93,0.2)' }} />
+        <h2
+          className="text-2xl md:text-3xl px-4"
+          style={{ fontFamily: 'var(--font-playfair), Georgia, serif', color: '#f5f0e8' }}
+        >
           {title}
         </h2>
-        <div className="h-px flex-1 bg-cream-dark" />
+        <div className="h-px flex-1" style={{ backgroundColor: 'rgba(201,163,93,0.2)' }} />
       </div>
-      {subtitle && <p className="text-center text-sm text-warm-gray">{subtitle}</p>}
+      {subtitle && (
+        <p className="text-center text-sm" style={{ color: 'rgba(245,240,232,0.65)' }}>
+          {subtitle}
+        </p>
+      )}
     </div>
   );
 
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <section className="bg-cream-dark py-16 px-4 sm:px-6 lg:px-8">
+      <section className="py-16 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: '#150e06' }}>
         <div className="max-w-7xl mx-auto text-center">
-          <p className="text-sage text-sm font-semibold uppercase tracking-[0.2em] mb-3">What We Offer</p>
-          <h1 className="text-4xl md:text-5xl text-charcoal mb-4" style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}>
+          <p
+            className="text-sm font-semibold uppercase tracking-[0.2em] mb-3"
+            style={{ color: '#c9a35d' }}
+          >
+            What We Offer
+          </p>
+          <h1
+            className="text-4xl md:text-5xl mb-4"
+            style={{ fontFamily: 'var(--font-playfair), Georgia, serif', color: '#f5f0e8' }}
+          >
             Our Services
           </h1>
-          <p className="text-warm-gray text-lg max-w-xl mx-auto">
-            From personalized kinesiology sessions to group classes and dance programs â€” find the perfect fit for your wellness journey.
+          <p className="text-lg max-w-xl mx-auto" style={{ color: 'rgba(245,240,232,0.7)' }}>
+            From personalized kinesiology sessions to group classes and dance programs — find the perfect fit for your wellness journey.
           </p>
         </div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
 
-        {/* Private Sessions â€” Pro Stretch */}
+        {/* Private Sessions */}
         <div>
-          <SectionTitle title="Private Sessions" subtitle="One-on-one kinesiology services with Diana Cherkashin & Nadia Cherkashin" />
+          <SectionTitle
+            title="Private Sessions"
+            subtitle="One-on-one kinesiology services with Diana Cherkashin & Nadia Cherkashin"
+          />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {privateSessions.map((service) => (
               <ServiceCard key={service.id} service={service} isPrivate />
             ))}
           </div>
-          <div className="mt-6 p-4 bg-cream-dark border border-sage/20 rounded-xl text-sm text-sage text-center">
-            ðŸ’³ Insurance receipts available for naturopathy and massage therapy sessions.
+          <div
+            className="mt-6 p-4 rounded-xl text-sm text-center"
+            style={{
+              backgroundColor: 'rgba(201,163,93,0.08)',
+              border: '1px solid rgba(201,163,93,0.2)',
+              color: '#e8d5a8',
+            }}
+          >
+            💳 Insurance receipts available for naturopathy and massage therapy sessions.
           </div>
         </div>
 
-        {/* Group Classes â€” Pro Stretch */}
+        {/* Group Classes */}
         <div>
-          <SectionTitle title="Group Classes" subtitle="Led by Diana Cherkashin & Jess Moryoussef" />
+          <SectionTitle
+            title="Group Classes"
+            subtitle="Led by Diana Cherkashin & Jess Moryoussef"
+          />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {groupClasses.map((service) => (
               <ServiceCard key={service.id} service={service} />
@@ -118,35 +198,68 @@ export default function ServicesPage() {
         <div>
           <div className="mb-10">
             <div className="flex items-center gap-4 mb-3">
-              <div className="h-px flex-1 bg-rose/10" />
+              <div className="h-px flex-1" style={{ backgroundColor: 'rgba(201,163,93,0.15)' }} />
               <div className="px-4 text-center">
-                <h2 className="text-2xl md:text-3xl text-charcoal" style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}>
+                <h2
+                  className="text-2xl md:text-3xl"
+                  style={{ fontFamily: 'var(--font-playfair), Georgia, serif', color: '#f5f0e8' }}
+                >
                   Dance Academy N
                 </h2>
-                <p className="text-sm text-rose font-medium mt-1">Group Classes & Performances</p>
+                <p className="text-sm font-medium mt-1" style={{ color: '#c9a35d' }}>
+                  Group Classes &amp; Performances
+                </p>
               </div>
-              <div className="h-px flex-1 bg-rose/10" />
+              <div className="h-px flex-1" style={{ backgroundColor: 'rgba(201,163,93,0.15)' }} />
             </div>
-            <p className="text-center text-sm text-warm-gray">Belly dance, children&apos;s dance programs, workshops, and special event performances.</p>
+            <p className="text-center text-sm" style={{ color: 'rgba(245,240,232,0.65)' }}>
+              Belly dance, children&apos;s dance programs, workshops, and special event performances.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {danceClasses.map((service) => (
-              <ServiceCard key={service.id} service={service} color="purple" />
+              <ServiceCard key={service.id} service={service} variant="dance" />
             ))}
             {performances && (
-              <div className="bg-gradient-to-br from-rose/5 to-white rounded-2xl p-7 shadow-sm border border-rose/20 flex flex-col">
+              <div
+                className="rounded-2xl p-7 flex flex-col"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(201,163,93,0.08) 0%, #241608 100%)',
+                  border: '1px solid rgba(201,163,93,0.25)',
+                }}
+              >
                 <div className="flex items-start justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" style={{ backgroundColor: '#f5f0ff' }}>
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
+                    style={{ backgroundColor: 'rgba(201,163,93,0.12)' }}
+                  >
                     {performances.icon}
                   </div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-rose bg-rose/10 px-3 py-1 rounded-full">Event</span>
+                  <span
+                    className="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full"
+                    style={{ color: '#c9a35d', backgroundColor: 'rgba(201,163,93,0.12)' }}
+                  >
+                    Event
+                  </span>
                 </div>
-                <h3 className="text-xl text-charcoal mb-3" style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}>
+                <h3
+                  className="text-xl mb-3"
+                  style={{ fontFamily: 'var(--font-playfair), Georgia, serif', color: '#f5f0e8' }}
+                >
                   {performances.name}
                 </h3>
-                <p className="text-sm text-warm-gray leading-relaxed flex-1 mb-6">{performances.description}</p>
-                <Link href="/contact" className="mt-auto w-full inline-flex items-center justify-center bg-rose hover:bg-rose-dark text-white py-3 rounded-xl font-medium text-sm transition-colors">
+                <p
+                  className="text-sm leading-relaxed flex-1 mb-6"
+                  style={{ color: 'rgba(245,240,232,0.65)' }}
+                >
+                  {performances.description}
+                </p>
+                <Link
+                  href="/contact"
+                  className="mt-auto w-full inline-flex items-center justify-center py-3 rounded-xl font-medium text-sm transition-colors"
+                  style={{ backgroundColor: '#c9a35d', color: '#0d0804' }}
+                >
                   Contact Us to Book
                 </Link>
               </div>
@@ -157,13 +270,25 @@ export default function ServicesPage() {
       </div>
 
       {/* CTA */}
-      <section className="bg-sage py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center text-white">
-          <h2 className="text-2xl md:text-3xl mb-4" style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}>
+      <section
+        className="py-16 px-4 sm:px-6 lg:px-8"
+        style={{ backgroundColor: '#241608', borderTop: '1px solid rgba(201,163,93,0.15)' }}
+      >
+        <div className="max-w-4xl mx-auto text-center">
+          <h2
+            className="text-2xl md:text-3xl mb-4"
+            style={{ fontFamily: 'var(--font-playfair), Georgia, serif', color: '#f5f0e8' }}
+          >
             Not sure which service is right for you?
           </h2>
-          <p className="text-sage-light mb-8">Our team is happy to guide you to the best starting point based on your goals.</p>
-          <Link href="/contact" className="inline-flex items-center justify-center bg-white text-sage px-8 py-4 rounded-full font-medium hover:bg-cream transition-colors">
+          <p className="mb-8" style={{ color: 'rgba(245,240,232,0.65)' }}>
+            Our team is happy to guide you to the best starting point based on your goals.
+          </p>
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center px-8 py-4 rounded-full font-medium transition-colors"
+            style={{ backgroundColor: '#c9a35d', color: '#0d0804' }}
+          >
             Get Personalized Advice
           </Link>
         </div>
@@ -171,5 +296,3 @@ export default function ServicesPage() {
     </div>
   );
 }
-
-

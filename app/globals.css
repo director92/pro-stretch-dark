@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #faf8f5;
-  --color-cream-dark: #f0ece4;
-  --color-sage: #5A3724;
-  --color-sage-dark: #3d2518;
-  --color-sage-light: #8a6050;
-  --color-rose: #2B0010;
-  --color-rose-dark: #1a000a;
-  --color-rose-light: #6b2040;
-  --color-charcoal: #2c2c2c;
-  --color-warm-gray: #6b6560;
+  --color-cream: #1c1008;
+  --color-cream-dark: #150e06;
+  --color-sage: #c9a35d;
+  --color-sage-dark: #a8833a;
+  --color-sage-light: rgba(245,240,232,0.65);
+  --color-rose: #c9a35d;
+  --color-rose-dark: #a8833a;
+  --color-rose-light: #e8d5a8;
+  --color-charcoal: #f5f0e8;
+  --color-warm-gray: rgba(245,240,232,0.65);
 
   --font-heading: var(--font-playfair);
   --font-body: var(--font-inter);
 }
 
 body {
-  background-color: #faf8f5;
-  color: #2c2c2c;
+  background-color: #1c1008;
+  color: #f5f0e8;
   font-family: var(--font-inter), system-ui, sans-serif;
 }
 
@@ -28,19 +28,19 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Category card styles used in schedule */
 .category-pilates {
-  background-color: #f7ede6;
+  background-color: #241608;
   border-left: 4px solid #C17B5C;
 }
 .category-belly-dancing {
-  background-color: #f5e8ee;
-  border-left: 4px solid #2B0010;
-}
-.category-stretching {
-  background-color: #f2eaf0;
+  background-color: #241608;
   border-left: 4px solid #9E6B7A;
 }
+.category-stretching {
+  background-color: #241608;
+  border-left: 4px solid #8a6050;
+}
 .category-massage {
-  background-color: #f7f0e6;
+  background-color: #241608;
   border-left: 4px solid #B8945A;
 }
 
@@ -51,6 +51,6 @@ html {
 
 /* Custom focus styles */
 *:focus-visible {
-  outline: 2px solid #5A3724;
+  outline: 2px solid #c9a35d;
   outline-offset: 2px;
 }
